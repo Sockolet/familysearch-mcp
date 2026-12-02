@@ -4,11 +4,12 @@ A local [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) server 
 
 ## Features
 
-- **Family Tree search** — find individuals by name, dates, places, and gender
-- **Person details** — view a person card by ID
-- **Pedigree exploration** — ancestors (up to 8 generations) and descendants (up to 3)
-- **Historical records** — search record collections
-- **Browser session auth** — log in once with Brave; no FamilySearch API key required
+- **Family Tree search & profiles** — find people and inspect full facts, parents, siblings, spouses, and children
+- **Pedigree exploration** — ancestors (up to 8 generations) and descendants (up to 4 generations with spouses)
+- **Sources, memories, notes & history** — attached records, photos/stories, research notes, change history, record hints, research suggestions, and data quality
+- **Historical records, full-text & catalog** — search indexed records, transcribed handwritten documents, collections, library catalog, and standardized places/dates
+- **Record images** — list digitized film frames, view them inline, and download full-resolution JPGs
+- **Browser session auth** — log in once with Brave, Chrome, or Edge; no FamilySearch API key required
 
 ## How it works
 
@@ -17,7 +18,7 @@ FamilySearch does not approve direct API access for most personal projects. This
 ## Prerequisites
 
 - [Node.js](https://nodejs.org/) 18+ and npm
-- [Brave browser](https://brave.com/download/) — Playwright's bundled Chromium is blocked by FamilySearch bot detection
+- [Brave](https://brave.com/download/), Google Chrome, or Microsoft Edge — Playwright's bundled Chromium is blocked by FamilySearch bot detection (`BROWSER_PATH` / `BRAVE_PATH` overrides)
 - A free FamilySearch account
 
 ## Installation
@@ -201,14 +202,34 @@ The full cookie string is required — bot protection cookies like `reese84` and
 
 | Tool | Description |
 |---|---|
-| `login-with-browser` | Open Brave, log in, and save session locally |
+| `login-with-browser` | Open browser, log in, and save session locally |
 | `set-session-cookie` | Authenticate by pasting cookies from your browser |
-| `get-current-user` | View your authenticated account info |
+| `get-current-user` | View your signed-in account (name, email, tree person ID) |
 | `search-persons` | Search individuals in the Family Tree |
-| `get-person` | Get details for a person by ID |
-| `get-ancestors` | View ancestors (default 4 generations, max 8) |
-| `get-descendants` | View descendants (default 2 generations, max 3) |
-| `search-records` | Search historical record collections |
+| `get-person` | Get full facts, parents, siblings, spouses, and children |
+| `get-ancestors` | View ancestors (Ahnentafel-numbered, default 4 gens, max 8) |
+| `get-descendants` | View descendants with spouses (default 2 gens, max 4) |
+| `relationship-to-me` | Explain how you are related to a Family Tree person |
+| `get-sources` | List sources attached to a Family Tree person |
+| `get-record` | Read a full historical record (persons, facts, relationships) |
+| `get-memories` | List memories (photos, stories, documents) for a person |
+| `get-notes` | Read research notes on a Family Tree person |
+| `get-change-history` | View recent changes on a Family Tree person |
+| `get-record-hints` | View suggested historical record matches for a person |
+| `get-research-suggestions` | Scan ancestors & children for pending hints and suggestions |
+| `get-data-quality` | Check data-quality scores and conflicts for a person |
+| `search-records` | Search indexed historical records (with date/place/relative filters) |
+| `search-fulltext` | Search transcribed handwritten documents (wills, deeds, etc.) |
+| `search-collections` | Find historical record collections by keyword and year |
+| `search-catalog` | Search the FamilySearch Library catalog |
+| `standardize-place` | Match a place name to FamilySearch standard places |
+| `standardize-date` | Interpret a genealogical date into standard form |
+| `get-film-images` | List image ARKs and catalog entries of a digitized film (DGS) |
+| `view-image` | Show a record image inline for reading/transcribing |
+| `download-image` | Save a full-resolution record image JPG (`FAMILYSEARCH_DOWNLOAD_DIR` or `~/Downloads/familysearch/<DGS>/`) |
+| `download-film-images` | Save a range of film images (max 200 per call, skips existing) |
+
+> **Note on view-only images:** FamilySearch marks some images view-only (`allowDownload=false`). `download-image` and `download-film-images` refuse those by default and suggest `view-image`; passing `ignoreDownloadRestriction: true` overrides this against FamilySearch's download setting at your own risk.
 
 ### Example prompts
 
